@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Adli Bilişim Yönetim Sistemi</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <div class="sidebar">
+            <h2> ADLİ BİLİŞİM </h2>
+
+            <ul>
+                <li id="dashboardMenu" class="active">Dashboard</li>
+                <li id="evidenceMenu">Delil Yönetimi</li>
+                <li id="fileMenu">Dosya Yönetimi</li>
+                <li id="reportMenu">Raporlar</li>
+                <li id="logMenu">İşlem Kayıtları</li>
+                <li id="userMenu">Kullanıcılar</li>
+            </ul>
+        </div>
+
+        <div class="main">
+            <header>
+                <h1>Kontrol Paneli</h1>
+                <span>Adli Bilişim Dosya Yönetim Sistemi</span>
+            </header>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Toplam Delil</h3>
+                    <p id="evidenceCount">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Dosyalar</h3>
+                    <p id="fileCount">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Raporlar</h3>
+                    <p id="reportCount">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>İşlem Kayıtları</h3>
+                    <p id="logCount">0</p>
+                </div>
+            </div>
+
+            <section class="content">
+                <h2>Sistem Durumu</h2>
+                <p>Adli bilişim yönetim sistemine hoş geldiniz.</p>
+                <p id="systemStatus">Sistem hazırlanıyor...</p>
+            </section>
+
+        <section id="evidenceSection" class="content" style="display:none;">
+            <h2>Delil Yönetimi</h2>
+
+            <div class="card">
+                <h3>Kayıtlı Deliller</h3>
+
+                <button id="loadEvidence">
+                    Delilleri Listele
+                </button>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Delil No</th>
+                            <th>Delil Adı</th>
+                            <th>Delil Türü</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="evidenceTable">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="fileSection" class="content" style="display:none;">
+            <h2>Dosya Yönetimi</h2>
+
+            <div class="card">
+                <h3>Kayıtlı Dosyalar</h3>
+
+                <p>Dosya yönetimi modülü hazır.</p>
+
+                <div class="card">
+                    <h3>Yeni Dosya Yükle</h3>
+
+                    <label>Delil ID:</label>
+                    <input type="number" id="fileEvidenceId" placeholder="Delil ID giriniz">
+
+                    <label>Dosya Seç:</label>
+                    <input type="file" id="fileInput">
+
+                    <button id="uploadFileButton">Dosyayı Yükle</button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dosya ID</th>
+                            <th>Delil ID</th>
+                            <th>Dosya Adı</th>
+                            <th>Dosya Boyutu</th>
+                            <th>Hash Algoritması</th>
+                            <th>Hash Değeri</th>
+                            <th>Yükleme Tarihi</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fileTable">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="reportSection" class="content" style="display:none;">
+
+            <div class="card">
+                <h2>Raporlama Merkezi</h2>
+
+                <p>Sistemdeki delil ve dosya işlemlerine ait raporlar.</p>
+
+                <div class="report-card">
+                    <h3>Delil Raporu</h3>
+                    <p>Kayıtlı delillere ait genel rapor.</p>
+                    <button id="evidenceReportButton">Delil Raporunu Görüntüle</button>
+                </div>
+
+                <div class="report-card">
+                    <h3>Dosya Raporu</h3>
+                    <p>Yüklenen dosyalara ait genel rapor.</p>
+                    <button id="fileReportButton">Dosya Raporunu Görüntüle</button>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="logSection" class="content" style="display:none;">
+
+            <div class="card">
+                <h2>İşlem Kayıtları</h2>
+
+                <p>Sistemde gerçekleştirilen işlemlerin kayıtları.</p>
+
+                <button id="loadLogsButton">
+                    İşlem Kayıtlarını Listele
+                </button>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Delil ID</th>
+                            <th>İşlem</th>
+                            <th>Detay</th>
+                            <th>Tarih</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logTable">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="usersSection" class="content" style="display:none;">
+
+            <div class="card">
+
+                <h2>Kullanıcı Yönetimi</h2>
+
+                <p>Sistemde kayıtlı kullanıcıları yönetebilirsiniz.</p>
+
+                <h3>Yeni Kullanıcı Ekle</h3>
+
+                <form id="userForm">
+
+                    <input
+                    type="text"
+                    id="userFullName"
+                    placeholder="Ad Soyad"
+                    required
+                    >
+
+                    <input 
+                    type="email"
+                    id="userEmail"
+                    placeholder="E-posta"
+                    required
+                    >
+
+                    <input 
+                    type="password"
+                    id="userPassword"
+                    placeholder="Şifre"
+                    required
+                    >
+                    <select id="userRole">
+                        <option value="User">Kullanıcı</option>
+                         <option value="Uzman">Uzman</option>
+                         <option value="Admin">Admin</option>
+                    </select>
+
+                    <button type="submit">Kullanıcı Ekle</button>
+                </form>
+
+                <hr>
+
+                <button id="loadUsersButton">
+                    Kullanıcıları Listele
+                </button>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ad Soyad</th>
+                            <th>E-posta</th>
+                            <th>Rol</th>
+                            <th>Kayıt Tarihi</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="userTable">
+
+                    </tbody>
+
+                </table>
+            </div>
+        </section>
+     </div>
+        <script type="module" src="app.js"></script>
+    </body>
+</html>
